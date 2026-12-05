@@ -1,129 +1,209 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import './brutalism.css';
 
-:root {
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --secondary: #06b6d4;
-  --bg: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-card: #334155;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --border: #334155;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --error: #ef4444;
+/* ============================================
+   APP-SPECIFIC OVERRIDES & EXTENSIONS
+   ============================================ */
+
+/* Ensure brutalism is the base */
+html, body, #root {
+  height: 100%;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.6;
+  /* Brutalism base is already set in brutalism.css */
+  /* This ensures smooth transitions for the whole app */
 }
 
-a {
-  color: var(--secondary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-input, textarea, select {
-  font-family: inherit;
-  font-size: 1rem;
-}
-
+/* Override container to use brutalism */
 .container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 var(--brutal-space-6);
 }
 
+/* Make buttons use brutalism classes */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  font-weight: 500;
-  transition: all 0.2s;
+  @extend .brutal-btn;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: var(--primary-hover);
+  @extend .brutal-btn--primary;
 }
 
 .btn-secondary {
-  background: var(--bg-card);
-  color: var(--text);
-  border: 1px solid var(--border);
+  @extend .brutal-btn--secondary;
+}
+
+.btn-primary:hover {
+  background: var(--brutal-primary-hover);
 }
 
 .btn-secondary:hover {
-  background: var(--border);
+  background: var(--brutal-gray-100);
 }
 
+/* Card override */
 .card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  padding: 1.5rem;
+  @extend .brutal-card;
 }
 
+/* Input override */
 .input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s;
+  @extend .brutal-input;
 }
 
 .input:focus {
-  border-color: var(--primary);
+  border-color: var(--brutal-primary);
+  box-shadow: var(--brutal-shadow-colored);
 }
 
-.input::placeholder {
-  color: var(--text-muted);
-}
-
+/* Grid override */
 .grid {
-  display: grid;
-  gap: 1.5rem;
+  @extend .brutal-grid;
 }
 
-.grid-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { @extend .brutal-grid-2; }
+.grid-3 { @extend .brutal-grid-3; }
+.grid-4 { @extend .brutal-grid-4; }
 
-@media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+/* App-specific additions */
+.hero-gradient {
+  background: linear-gradient(135deg, var(--brutal-primary) 0%, var(--brutal-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section spacing */
+section {
+  padding: var(--brutal-space-20) 0;
+}
+
+section + section {
+  border-top: var(--brutal-border-base) solid var(--brutal-border);
+}
+
+/* Navbar specific */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--brutal-z-fixed);
+  background: var(--brutal-bg-elevated);
+  border-bottom: var(--brutal-border-base) solid var(--brutal-black);
+  box-shadow: var(--brutal-shadow-base);
+}
+
+/* Form specific */
+form.brutal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brutal-space-6);
+}
+
+/* Badge for popular */
+.badge-popular {
+  @extend .brutal-badge--primary;
+  animation: brutal-pulse 2s infinite;
+}
+
+/* Checkmark icon for features */
+.feature-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--brutal-black);
+  color: var(--brutal-white);
+  border: var(--brutal-border-thin) solid var(--brutal-black);
+  flex-shrink: 0;
+}
+
+.feature-check svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/* Portfolio card overlay */
+.portfolio-card {
+  @extend .brutal-card;
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(135deg, var(--brutal-gray-100) 0%, var(--brutal-gray-200) 100%);
+}
+
+.portfolio-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.9) 100%);
+  z-index: 1;
+}
+
+.portfolio-card-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--brutal-space-6);
+}
+
+/* Stats counter */
+.stat-number {
+  font-family: var(--brutal-font-display);
+  font-weight: var(--brutal-font-black);
+  font-size: var(--brutal-text-5xl);
+  line-height: var(--brutal-leading-tight);
+  color: var(--brutal-primary);
 }
 
 @media (max-width: 640px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .stat-number { font-size: var(--brutal-text-3xl); }
+}
+
+/* Footer */
+footer {
+  background: var(--brutal-bg-elevated);
+  border-top: var(--brutal-border-base) solid var(--brutal-black);
+  padding: var(--brutal-space-16) 0;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brutal-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brutal-black);
+  border: 2px solid var(--brutal-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brutal-primary);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--brutal-bg);
+}
+
+/* Selection */
+::selection {
+  background: var(--brutal-primary);
+  color: var(--brutal-white);
+}
+
+/* Focus visible for all interactive elements */
+:focus-visible {
+  outline: var(--brutal-border-thick) solid var(--brutal-primary);
+  outline-offset: 2px;
 }

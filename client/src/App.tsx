@@ -13,18 +13,9 @@ function Navbar() {
   ];
 
   return (
-    <nav style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      zIndex: 100,
-      background: 'rgba(15, 23, 42, 0.9)',
-      backdropFilter: 'blur(10px)',
-      borderBottom: '1px solid var(--border)',
-    }}>
+    <nav className="brutal-navbar">
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '70px' }}>
-        <Link to="/" style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--primary)' }}>
+        <Link to="/" className="brutal-logo">
           VideoEdit Pro
         </Link>
         <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
@@ -32,16 +23,18 @@ function Navbar() {
             <Link
               key={link.path}
               to={link.path}
+              className="brutal-nav-link"
               style={{
-                color: location.pathname === link.path ? 'var(--primary)' : 'var(--text-muted)',
-                fontWeight: location.pathname === link.path ? '600' : '400',
-                transition: 'color 0.2s',
+                color: location.pathname === link.path ? 'var(--brutal-primary)' : 'var(--brutal-text-muted)',
+                fontWeight: location.pathname === link.path ? 'var(--brutal-font-bold)' : 'var(--brutal-font-normal)',
               }}
             >
               {link.label}
             </Link>
           ))}
-          <a href="#order" className="btn btn-primary">Start Your Project</a>
+          <a href="#contact" className="brutal-btn brutal-btn--primary brutal-btn--lg">
+            Start Your Project
+          </a>
         </div>
       </div>
     </nav>
@@ -50,79 +43,54 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      paddingTop: '70px',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
+    <section className="brutal-hero">
       <div className="container">
         <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-          <h1 style={{
-            fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
-            fontWeight: '800',
-            lineHeight: 1.1,
-            marginBottom: '1.5rem',
-            background: 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
-            Professional Video Editing<br/>Made Simple
+          <h1 className="brutal-h1 brutal-animate-in" style={{ marginBottom: 'var(--brutal-space-6)' }}>
+            Professional Video Editing<br/>Made <span className="hero-gradient">Brutally Simple</span>
           </h1>
-          <p style={{
-            fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)',
-            color: 'var(--text-muted)',
-            marginBottom: '2.5rem',
+          <p className="brutal-animate-in brutal-animate-in-delay-1" style={{
+            fontSize: 'var(--brutal-text-xl)',
+            color: 'var(--brutal-text-muted)',
+            marginBottom: 'var(--brutal-space-10)',
             maxWidth: '600px',
             marginLeft: 'auto',
             marginRight: 'auto',
-            lineHeight: 1.7,
+            lineHeight: 'var(--brutal-leading-relaxed)',
           }}>
-            From Reels to Wedding Films - Get studio-quality editing without the hassle.
-            Transparent pricing, fast delivery, unlimited revisions.
+            From Reels to Wedding Films — Get studio-quality editing without the hassle.
+            Transparent pricing. Fast delivery. Unlimited revisions.
           </p>
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="#order" className="btn btn-primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
+          <div className="brutal-animate-in brutal-animate-in-delay-2" style={{ display: 'flex', gap: 'var(--brutal-space-4)', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a href="#contact" className="brutal-btn brutal-btn--primary brutal-btn--xl">
               Get Started →
             </a>
-            <a href="#packages" className="btn btn-secondary" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
+            <a href="#packages" className="brutal-btn brutal-btn--secondary brutal-btn--xl">
               View Pricing
             </a>
           </div>
 
-          <div style={{ marginTop: '4rem', display: 'flex', justifyContent: 'center', gap: '3rem', flexWrap: 'wrap' }}>
-            <div>
-              <div style={{ fontSize: '2.5rem', fontWeight: '700', color: 'var(--primary)' }}>500+</div>
-              <div style={{ color: 'var(--text-muted)' }}>Projects Delivered</div>
+          <div className="brutal-animate-in brutal-animate-in-delay-3 brutal-stats" style={{ marginTop: 'var(--brutal-space-20)', display: 'flex', justifyContent: 'center', gap: 'var(--brutal-space-16)', flexWrap: 'wrap' }}>
+            <div style={{ textAlign: 'center' }}>
+              <div className="stat-number">500+</div>
+              <div style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Projects Delivered</div>
             </div>
-            <div>
-              <div style={{ fontSize: '2.5rem', fontWeight: '700', color: 'var(--primary)' }}>48h</div>
-              <div style={{ color: 'var(--text-muted)' }}>Avg. Turnaround</div>
+            <div className="brutal-divider" style={{ width: '3px', height: '60px', margin: '0', background: 'var(--brutal-border)' }} />
+            <div style={{ textAlign: 'center' }}>
+              <div className="stat-number">48h</div>
+              <div style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Avg. Turnaround</div>
             </div>
-            <div>
-              <div style={{ fontSize: '2.5rem', fontWeight: '700', color: 'var(--primary)' }}>99%</div>
-              <div style={{ color: 'var(--text-muted)' }}>Client Satisfaction</div>
+            <div className="brutal-divider" style={{ width: '3px', height: '60px', margin: '0', background: 'var(--brutal-border)' }} />
+            <div style={{ textAlign: 'center' }}>
+              <div className="stat-number">99%</div>
+              <div style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Satisfaction</div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Background decoration */}
-      <div style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: '800px',
-        height: '800px',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, var(--primary) 0%, transparent 70%)',
-        opacity: '0.05',
-        pointerEvents: 'none',
-      }} />
+      {/* Brutal background accent */}
+      <div className="brutal-bg-accent" aria-hidden="true" />
     </section>
   );
 }
@@ -180,81 +148,73 @@ function Packages() {
   ];
 
   return (
-    <section id="packages" style={{ padding: '6rem 0', background: 'var(--bg-secondary)' }}>
+    <section id="packages" className="brutal-section brutal-section--alt">
       <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700', marginBottom: '1rem' }}>
-            Simple, Transparent Pricing
-          </h2>
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
-            Choose the package that fits your needs. No hidden fees, no surprises.
+        <div style={{ textAlign: 'center', marginBottom: 'var(--brutal-space-16)' }}>
+          <h2 className="brutal-h2">Simple, Transparent Pricing</h2>
+          <p style={{ fontSize: 'var(--brutal-text-lg)', color: 'var(--brutal-text-muted)', maxWidth: '600px', margin: 'var(--brutal-space-4) auto 0' }}>
+            Choose the package that fits your needs. No hidden fees. No surprises.
           </p>
         </div>
 
-        <div className="grid grid-3">
+        <div className="brutal-grid brutal-grid-3">
           {packages.map((pkg, i) => (
-            <div
+            <article
               key={i}
-              className="card"
+              className={`brutal-card brutal-package-card ${pkg.popular ? 'brutal-card--primary' : ''}`}
               style={{
                 position: 'relative',
-                border: pkg.popular ? '2px solid var(--primary)' : '1px solid var(--border)',
                 display: 'flex',
                 flexDirection: 'column',
               }}
             >
               {pkg.popular && (
-                <div style={{
+                <span className="brutal-badge brutal-badge--primary badge-popular" style={{
                   position: 'absolute',
-                  top: '-12px',
+                  top: 'calc(var(--brutal-space-6) * -1)',
                   left: '50%',
                   transform: 'translateX(-50%)',
-                  background: 'var(--primary)',
-                  color: 'white',
-                  padding: '0.25rem 1rem',
-                  borderRadius: '9999px',
-                  fontSize: '0.75rem',
-                  fontWeight: '600',
                 }}>
                   Most Popular
-                </div>
+                </span>
               )}
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '0.5rem' }}>
+              <h3 className="brutal-h4" style={{ marginBottom: 'var(--brutal-space-2)' }}>
                 {pkg.name}
               </h3>
-              <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+              <p className="brutal-text-muted" style={{ marginBottom: 'var(--brutal-space-6)' }}>
                 {pkg.shortDesc}
               </p>
-              <div style={{ marginBottom: '1.5rem' }}>
-                <span style={{ fontSize: '3rem', fontWeight: '800', color: 'var(--primary)' }}>
+              <div style={{ marginBottom: 'var(--brutal-space-6)' }}>
+                <span className="stat-number" style={{ fontSize: 'var(--brutal-text-4xl)' }}>
                   {pkg.price}
                 </span>
               </div>
-              <ul style={{ listStyle: 'none', marginBottom: '2rem', flex: 1 }}>
+              <ul style={{ listStyle: 'none', marginBottom: 'var(--brutal-space-8)', flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--brutal-space-3)' }}>
                 {pkg.features.map((feature, j) => (
                   <li key={j} style={{
                     display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem',
-                    padding: '0.5rem 0',
-                    color: 'var(--text)',
+                    alignItems: 'flex-start',
+                    gap: 'var(--brutal-space-3)',
+                    padding: 'var(--brutal-space-2) 0',
+                    fontSize: 'var(--brutal-text-sm)',
+                    lineHeight: 'var(--brutal-leading-relaxed)',
                   }}>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" style={{ color: 'var(--success)', flexShrink: 0 }}>
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/>
-                    </svg>
-                    {feature}
+                    <span className="feature-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="4 8 7 11 12 4" />
+                      </svg>
+                    </span>
+                    <span>{feature}</span>
                   </li>
                 ))}
               </ul>
-              <button className="btn" style={{
-                width: '100%',
-                background: pkg.popular ? 'var(--primary)' : 'var(--bg-card)',
-                color: pkg.popular ? 'white' : 'var(--text)',
-                border: pkg.popular ? 'none' : '1px solid var(--border)',
-              }}>
+              <button
+                className={`brutal-btn brutal-btn--block ${pkg.popular ? 'brutal-btn--primary' : 'brutal-btn--secondary'}`}
+                style={{ marginTop: 'auto' }}
+              >
                 Select {pkg.name}
               </button>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -266,63 +226,42 @@ function Portfolio() {
   const items = [
     { category: 'Reels', title: 'Fashion Brand Campaign', client: 'StyleCo' },
     { category: 'YouTube', title: 'Tech Review Series', client: 'TechTalk' },
-    { category: 'Wedding', title: 'Sarah & Mike Wedding', client: 'Private' },
+    { category: 'Wedding', title: 'Sarah &amp; Mike Wedding', client: 'Private' },
     { category: 'Corporate', title: 'Product Launch Video', client: 'InnovateInc' },
     { category: 'Music Video', title: 'Indie Artist Debut', client: 'Luna Waves' },
     { category: 'Social Media', title: 'Restaurant Promo Series', client: 'Bistro Local' },
   ];
 
   return (
-    <section id="portfolio" style={{ padding: '6rem 0' }}>
+    <section id="portfolio" className="brutal-section">
       <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700', marginBottom: '1rem' }}>
-            Our Work
-          </h2>
-          <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 'var(--brutal-space-16)' }}>
+          <h2 className="brutal-h2">Our Work</h2>
+          <p style={{ fontSize: 'var(--brutal-text-lg)', color: 'var(--brutal-text-muted)', maxWidth: '600px', margin: 'var(--brutal-space-4) auto 0' }}>
             A glimpse of projects we've brought to life for creators and brands.
           </p>
         </div>
 
-        <div className="grid grid-3">
+        <div className="brutal-grid brutal-grid-3">
           {items.map((item, i) => (
-            <div key={i} className="card" style={{
-              aspectRatio: '16/9',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-end',
-              background: `linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%)`,
-              position: 'relative',
-              overflow: 'hidden',
-            }}>
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.8) 100%)',
-              }} />
-              <div style={{ position: 'relative', zIndex: 1, padding: '1.5rem' }}>
-                <span style={{
-                  fontSize: '0.75rem',
-                  fontWeight: '600',
-                  color: 'var(--primary)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                }}>
+            <article key={i} className="portfolio-card">
+              <div className="portfolio-card-content">
+                <span className="brutal-badge brutal-badge--primary" style={{ marginBottom: 'var(--brutal-space-3)' }}>
                   {item.category}
                 </span>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: '600', marginTop: '0.5rem' }}>
+                <h3 className="brutal-h5" style={{ marginBottom: 'var(--brutal-space-2)' }}>
                   {item.title}
                 </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                <p style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)' }}>
                   Client: {item.client}
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-          <button className="btn btn-secondary" style={{ padding: '1rem 2rem' }}>
+        <div style={{ textAlign: 'center', marginTop: 'var(--brutal-space-12)' }}>
+          <button className="brutal-btn brutal-btn--secondary brutal-btn--lg">
             View All Projects →
           </button>
         </div>
@@ -333,18 +272,16 @@ function Portfolio() {
 
 function About() {
   return (
-    <section id="about" style={{ padding: '6rem 0', background: 'var(--bg-secondary)' }}>
+    <section id="about" className="brutal-section brutal-section--alt">
       <div className="container">
-        <div className="grid grid-2" style={{ alignItems: 'center', gap: '4rem' }}>
+        <div className="brutal-grid brutal-grid-2" style={{ alignItems: 'center', gap: 'var(--brutal-space-16)' }}>
           <div>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700', marginBottom: '1.5rem' }}>
-              Why Choose VideoEdit Pro?
-            </h2>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.8 }}>
+            <h2 className="brutal-h2">Why Choose VideoEdit Pro?</h2>
+            <p style={{ fontSize: 'var(--brutal-text-lg)', color: 'var(--brutal-text-muted)', marginBottom: 'var(--brutal-space-8)', lineHeight: 'var(--brutal-leading-relaxed)' }}>
               We're a team of passionate video editors who believe great editing shouldn't be complicated or expensive.
               Our streamlined process means you get professional results without the back-and-forth.
             </p>
-            <ul style={{ listStyle: 'none' }}>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--brutal-space-4)' }}>
               {[
                 'Dedicated editor assigned to your project',
                 'Clear timeline with milestone updates',
@@ -354,27 +291,29 @@ function About() {
               ].map((item, i) => (
                 <li key={i} style={{
                   display: 'flex',
-                  alignItems: 'center',
-                  gap: '1rem',
-                  padding: '0.75rem 0',
-                  fontSize: '1.1rem',
+                  alignItems: 'flex-start',
+                  gap: 'var(--brutal-space-4)',
+                  fontSize: 'var(--brutal-text-lg)',
+                  lineHeight: 'var(--brutal-leading-relaxed)',
                 }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: 'var(--success)', flexShrink: 0 }}>
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  {item}
+                  <span className="feature-check" style={{ marginTop: '2px' }} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="card" style={{ minHeight: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <div style={{ textAlign: 'center', padding: '2rem' }}>
-              <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🎬</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Ready to Start?</h3>
-              <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>
+          <div className="brutal-card brutal-card--secondary" style={{ minHeight: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ textAlign: 'center', padding: 'var(--brutal-space-8)' }}>
+              <div style={{ fontSize: '6rem', marginBottom: 'var(--brutal-space-4)' }}>🎬</div>
+              <h3 className="brutal-h3" style={{ marginBottom: 'var(--brutal-space-4)' }}>Ready to Start?</h3>
+              <p className="brutal-text-muted" style={{ marginBottom: 'var(--brutal-space-8)', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>
                 Join 500+ happy clients who trust us with their video editing needs.
               </p>
-              <a href="#order" className="btn btn-primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
+              <a href="#contact" className="brutal-btn brutal-btn--primary brutal-btn--xl">
                 Get a Quote
               </a>
             </div>
@@ -401,27 +340,24 @@ function Contact() {
   };
 
   return (
-    <section id="contact" style={{ padding: '6rem 0' }}>
+    <section id="contact" className="brutal-section">
       <div className="container">
         <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700', marginBottom: '1rem' }}>
-              Start Your Project
-            </h2>
-            <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)' }}>
+          <div style={{ textAlign: 'center', marginBottom: 'var(--brutal-space-12)' }}>
+            <h2 className="brutal-h2">Start Your Project</h2>
+            <p className="brutal-text-muted" style={{ fontSize: 'var(--brutal-text-lg)' }}>
               Tell us about your project and we'll get back to you within 24 hours.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <div className="grid grid-2">
+          <form onSubmit={handleSubmit} className="brutal-form brutal-card">
+            <div className="brutal-grid brutal-grid-2">
               <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>
-                  Name *
-                </label>
+                <label className="brutal-label" htmlFor="name">Name *</label>
                 <input
                   type="text"
-                  className="input"
+                  id="name"
+                  className="brutal-input"
                   placeholder="Your name"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
@@ -429,12 +365,11 @@ function Contact() {
                 />
               </div>
               <div>
-                <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>
-                  Email *
-                </label>
+                <label className="brutal-label" htmlFor="email">Email *</label>
                 <input
                   type="email"
-                  className="input"
+                  id="email"
+                  className="brutal-input"
                   placeholder="your@email.com"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
@@ -443,11 +378,10 @@ function Contact() {
               </div>
             </div>
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>
-                Project Type *
-              </label>
+              <label className="brutal-label" htmlFor="projectType">Project Type *</label>
               <select
-                className="input"
+                id="projectType"
+                className="brutal-input brutal-select"
                 value={formData.projectType}
                 onChange={(e) => setFormData({...formData, projectType: e.target.value})}
                 required
@@ -461,11 +395,10 @@ function Contact() {
               </select>
             </div>
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '500' }}>
-                Project Details *
-              </label>
+              <label className="brutal-label" htmlFor="message">Project Details *</label>
               <textarea
-                className="input"
+                id="message"
+                className="brutal-input brutal-textarea"
                 rows={5}
                 placeholder="Describe your project: style references, duration, deadline, special requirements..."
                 value={formData.message}
@@ -473,13 +406,16 @@ function Contact() {
                 required
               />
             </div>
-            <button type="submit" className="btn btn-primary" style={{ padding: '1rem', fontSize: '1.1rem' }}>
+            <button type="submit" className="brutal-btn brutal-btn--primary brutal-btn--block brutal-btn--xl">
               {submitted ? 'Sent! ✓' : 'Submit Request'}
             </button>
             {submitted && (
-              <p style={{ color: 'var(--success)', textAlign: 'center', margin: 0 }}>
-                Thanks! We'll review your project and get back to you soon.
-              </p>
+              <div className="brutal-alert brutal-alert--success" style={{ marginTop: 'var(--brutal-space-4)' }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Thanks! We'll review your project and get back to you soon.</span>
+              </div>
             )}
           </form>
         </div>
@@ -490,26 +426,22 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer style={{
-      padding: '3rem 0',
-      background: 'var(--bg-secondary)',
-      borderTop: '1px solid var(--border)',
-    }}>
+    <footer className="brutal-footer">
       <div className="container">
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', textAlign: 'center' }}>
-          <Link to="/" style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--primary)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--brutal-space-6)', textAlign: 'center' }}>
+          <Link to="/" className="brutal-logo" style={{ fontSize: 'var(--brutal-text-3xl)' }}>
             VideoEdit Pro
           </Link>
-          <p style={{ color: 'var(--text-muted)', maxWidth: '500px' }}>
+          <p className="brutal-text-muted" style={{ maxWidth: '500px' }}>
             Professional video editing made simple. Transparent pricing, fast delivery, unlimited revisions.
           </p>
-          <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link to="/packages" style={{ color: 'var(--text-muted)' }}>Packages</Link>
-            <Link to="/portfolio" style={{ color: 'var(--text-muted)' }}>Portfolio</Link>
-            <Link to="/about" style={{ color: 'var(--text-muted)' }}>About</Link>
-            <Link to="/contact" style={{ color: 'var(--text-muted)' }}>Contact</Link>
+          <div style={{ display: 'flex', gap: 'var(--brutal-space-8)', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Link to="/packages" className="brutal-text-muted">Packages</Link>
+            <Link to="/portfolio" className="brutal-text-muted">Portfolio</Link>
+            <Link to="/about" className="brutal-text-muted">About</Link>
+            <Link to="/contact" className="brutal-text-muted">Contact</Link>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+          <p className="brutal-text-muted" style={{ fontSize: 'var(--brutal-text-sm)' }}>
             © 2024 VideoEdit Pro. All rights reserved.
           </p>
         </div>
@@ -520,7 +452,7 @@ function Footer() {
 
 function App() {
   return (
-    <div>
+    <div className="brutal-app">
       <Navbar />
       <main>
         <Hero />
