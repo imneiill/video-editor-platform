@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: video-editor-server
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd server && npm ci && npm run build
+    startCommand: node server/dist/index.js
+    rootDir: .
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+    autoDeploy: true
