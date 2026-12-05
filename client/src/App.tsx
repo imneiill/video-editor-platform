@@ -1,8 +1,13 @@
-import { Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { LoginPage } from './pages/auth/LoginPage';
+import { RegisterPage } from './pages/auth/RegisterPage';
+import { DashboardPage } from './pages/DashboardPage';
 
 function Navbar() {
   const location = useLocation();
+  const { user, logout, isAdmin } = useAuth();
 
   const navLinks = [
     { path: '/', label: 'Home' },
@@ -11,6 +16,10 @@ function Navbar() {
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' },
   ];
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   return (
     <nav className="brutal-navbar">
@@ -32,18 +41,70 @@ function Navbar() {
               {link.label}
             </Link>
           ))}
-          <a href="#contact" className="brutal-btn brutal-btn--primary brutal-btn--lg">
-            Start Your Project
-          </a>
+          {user ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--brutal-space-4)' }}>
+              {isAdmin && (
+                <Link to="/admin" className="brutal-btn brutal-btn--purple brutal-btn--sm">
+                  Admin
+                </Link>
+              )}
+              <Link to="/dashboard" className="brutal-btn brutal-btn--secondary brutal-btn--sm">
+                Dashboard
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="brutal-btn brutal-btn--outline brutal-btn--sm"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--brutal-space-3)' }}>
+              <Link to="/login" className="brutal-btn brutal-btn--ghost brutal-btn--sm">
+                Sign In
+              </Link>
+              <Link to="/register" className="brutal-btn brutal-btn--primary brutal-btn--sm">
+                Get Started
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </nav>
   );
 }
 
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="auth-loading">
+        <div className="auth-loading-spinner" />
+      </div>
+    );
+  }
+
+  return user ? <>{children}</> : <Navigate to="/login" replace />;
+}
+
+function PublicOnlyRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="auth-loading">
+        <div className="auth-loading-spinner" />
+      </div>
+    );
+  }
+
+  return user ? <Navigate to="/dashboard" replace /> : <>{children}</>;
+}
+
 function Hero() {
   return (
-    <section className="brutal-hero">
+    <section className="brutal-hero brutal-bg-mesh--vibrant">
       <div className="container">
         <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
           <h1 className="brutal-h1 brutal-animate-in" style={{ marginBottom: 'var(--brutal-space-6)' }}>
@@ -62,35 +123,32 @@ function Hero() {
             Transparent pricing. Fast delivery. Unlimited revisions.
           </p>
           <div className="brutal-animate-in brutal-animate-in-delay-2" style={{ display: 'flex', gap: 'var(--brutal-space-4)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="#contact" className="brutal-btn brutal-btn--primary brutal-btn--xl">
+            <Link to="/register" className="brutal-btn brutal-btn--gradient-hero brutal-btn--xl">
               Get Started →
-            </a>
-            <a href="#packages" className="brutal-btn brutal-btn--secondary brutal-btn--xl">
+            </Link>
+            <Link to="#packages" className="brutal-btn brutal-btn--secondary brutal-btn--xl">
               View Pricing
-            </a>
+            </Link>
           </div>
 
           <div className="brutal-animate-in brutal-animate-in-delay-3 brutal-stats" style={{ marginTop: 'var(--brutal-space-20)', display: 'flex', justifyContent: 'center', gap: 'var(--brutal-space-16)', flexWrap: 'wrap' }}>
             <div style={{ textAlign: 'center' }}>
-              <div className="stat-number">500+</div>
+              <div className="stat-number" style={{ color: 'var(--brutal-blue-500)' }}>500+</div>
               <div style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Projects Delivered</div>
             </div>
             <div className="brutal-divider" style={{ width: '3px', height: '60px', margin: '0', background: 'var(--brutal-border)' }} />
             <div style={{ textAlign: 'center' }}>
-              <div className="stat-number">48h</div>
+              <div className="stat-number" style={{ color: 'var(--brutal-green-500)' }}>48h</div>
               <div style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Avg. Turnaround</div>
             </div>
             <div className="brutal-divider" style={{ width: '3px', height: '60px', margin: '0', background: 'var(--brutal-border)' }} />
             <div style={{ textAlign: 'center' }}>
-              <div className="stat-number">99%</div>
+              <div className="stat-number" style={{ color: 'var(--brutal-pink-500)' }}>99%</div>
               <div style={{ color: 'var(--brutal-text-muted)', fontSize: 'var(--brutal-text-sm)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Satisfaction</div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Brutal background accent */}
-      <div className="brutal-bg-accent" aria-hidden="true" />
     </section>
   );
 }
@@ -111,6 +169,7 @@ function Packages() {
         'Delivery in 3 business days',
       ],
       popular: false,
+      color: 'blue' as const,
     },
     {
       name: 'Pro YouTube Video',
@@ -128,6 +187,7 @@ function Packages() {
         'Delivery in 5 business days',
       ],
       popular: true,
+      color: 'pink' as const,
     },
     {
       name: 'Wedding Highlight Film',
@@ -144,8 +204,15 @@ function Packages() {
         'Delivery in 10 business days',
       ],
       popular: false,
+      color: 'yellow' as const,
     },
   ];
+
+  const colorMap = {
+    blue: { card: 'brutal-card--blue', badge: 'brutal-badge--blue', btn: 'brutal-btn--blue' },
+    pink: { card: 'brutal-card--pink', badge: 'brutal-badge--pink', btn: 'brutal-btn--pink' },
+    yellow: { card: 'brutal-card--yellow', badge: 'brutal-badge--yellow', btn: 'brutal-btn--yellow' },
+  };
 
   return (
     <section id="packages" className="brutal-section brutal-section--alt">
@@ -158,64 +225,68 @@ function Packages() {
         </div>
 
         <div className="brutal-grid brutal-grid-3">
-          {packages.map((pkg, i) => (
-            <article
-              key={i}
-              className={`brutal-card brutal-package-card ${pkg.popular ? 'brutal-card--primary' : ''}`}
-              style={{
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-              }}
-            >
-              {pkg.popular && (
-                <span className="brutal-badge brutal-badge--primary badge-popular" style={{
-                  position: 'absolute',
-                  top: 'calc(var(--brutal-space-6) * -1)',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                }}>
-                  Most Popular
-                </span>
-              )}
-              <h3 className="brutal-h4" style={{ marginBottom: 'var(--brutal-space-2)' }}>
-                {pkg.name}
-              </h3>
-              <p className="brutal-text-muted" style={{ marginBottom: 'var(--brutal-space-6)' }}>
-                {pkg.shortDesc}
-              </p>
-              <div style={{ marginBottom: 'var(--brutal-space-6)' }}>
-                <span className="stat-number" style={{ fontSize: 'var(--brutal-text-4xl)' }}>
-                  {pkg.price}
-                </span>
-              </div>
-              <ul style={{ listStyle: 'none', marginBottom: 'var(--brutal-space-8)', flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--brutal-space-3)' }}>
-                {pkg.features.map((feature, j) => (
-                  <li key={j} style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: 'var(--brutal-space-3)',
-                    padding: 'var(--brutal-space-2) 0',
-                    fontSize: 'var(--brutal-text-sm)',
-                    lineHeight: 'var(--brutal-leading-relaxed)',
-                  }}>
-                    <span className="feature-check" aria-hidden="true">
-                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="4 8 7 11 12 4" />
-                      </svg>
-                    </span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                className={`brutal-btn brutal-btn--block ${pkg.popular ? 'brutal-btn--primary' : 'brutal-btn--secondary'}`}
-                style={{ marginTop: 'auto' }}
+          {packages.map((pkg, i) => {
+            const colors = colorMap[pkg.color];
+            return (
+              <article
+                key={i}
+                className={`brutal-card ${colors.card} brutal-package-card ${pkg.popular ? 'brutal-card--primary' : ''}`}
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
               >
-                Select {pkg.name}
-              </button>
-            </article>
-          ))}
+                {pkg.popular && (
+                  <span className={`brutal-badge ${colors.badge} badge-popular`} style={{
+                    position: 'absolute',
+                    top: 'calc(var(--brutal-space-6) * -1)',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                  }}>
+                  Most Popular
+                  </span>
+                )}
+                <h3 className="brutal-h4" style={{ marginBottom: 'var(--brutal-space-2)' }}>
+                  {pkg.name}
+                </h3>
+                <p className="brutal-text-muted" style={{ marginBottom: 'var(--brutal-space-6)' }}>
+                  {pkg.shortDesc}
+                </p>
+                <div style={{ marginBottom: 'var(--brutal-space-6)' }}>
+                  <span className="stat-number" style={{ fontSize: 'var(--brutal-text-4xl)', color: `var(--brutal-${pkg.color}-500)` }}>
+                    {pkg.price}
+                  </span>
+                </div>
+                <ul style={{ listStyle: 'none', marginBottom: 'var(--brutal-space-8)', flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--brutal-space-3)' }}>
+                  {pkg.features.map((feature, j) => (
+                    <li key={j} style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 'var(--brutal-space-3)',
+                      padding: 'var(--brutal-space-2) 0',
+                      fontSize: 'var(--brutal-text-sm)',
+                      lineHeight: 'var(--brutal-leading-relaxed)',
+                    }}>
+                      <span className="feature-check" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="4 8 7 11 12 4" />
+                        </svg>
+                      </span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/register"
+                  className={`brutal-btn ${colors.btn} brutal-btn--block`}
+                  style={{ marginTop: 'auto' }}
+                >
+                  Select {pkg.name}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -224,13 +295,22 @@ function Packages() {
 
 function Portfolio() {
   const items = [
-    { category: 'Reels', title: 'Fashion Brand Campaign', client: 'StyleCo' },
-    { category: 'YouTube', title: 'Tech Review Series', client: 'TechTalk' },
-    { category: 'Wedding', title: 'Sarah &amp; Mike Wedding', client: 'Private' },
-    { category: 'Corporate', title: 'Product Launch Video', client: 'InnovateInc' },
-    { category: 'Music Video', title: 'Indie Artist Debut', client: 'Luna Waves' },
-    { category: 'Social Media', title: 'Restaurant Promo Series', client: 'Bistro Local' },
+    { category: 'Reels', title: 'Fashion Brand Campaign', client: 'StyleCo', color: 'pink' as const },
+    { category: 'YouTube', title: 'Tech Review Series', client: 'TechTalk', color: 'blue' as const },
+    { category: 'Wedding', title: 'Sarah &amp; Mike Wedding', client: 'Private', color: 'yellow' as const },
+    { category: 'Corporate', title: 'Product Launch Video', client: 'InnovateInc', color: 'green' as const },
+    { category: 'Music Video', title: 'Indie Artist Debut', client: 'Luna Waves', color: 'purple' as const },
+    { category: 'Social Media', title: 'Restaurant Promo Series', client: 'Bistro Local', color: 'cyan' as const },
   ];
+
+  const colorMap = {
+    blue: 'brutal-badge--blue',
+    pink: 'brutal-badge--pink',
+    yellow: 'brutal-badge--yellow',
+    green: 'brutal-badge--green',
+    purple: 'brutal-badge--purple',
+    cyan: 'brutal-badge--cyan',
+  };
 
   return (
     <section id="portfolio" className="brutal-section">
@@ -244,9 +324,9 @@ function Portfolio() {
 
         <div className="brutal-grid brutal-grid-3">
           {items.map((item, i) => (
-            <article key={i} className="portfolio-card">
+            <article key={i} className={`portfolio-card brutal-card--${item.color}`}>
               <div className="portfolio-card-content">
-                <span className="brutal-badge brutal-badge--primary" style={{ marginBottom: 'var(--brutal-space-3)' }}>
+                <span className={`brutal-badge ${colorMap[item.color]}`} style={{ marginBottom: 'var(--brutal-space-3)' }}>
                   {item.category}
                 </span>
                 <h3 className="brutal-h5" style={{ marginBottom: 'var(--brutal-space-2)' }}>
@@ -272,7 +352,7 @@ function Portfolio() {
 
 function About() {
   return (
-    <section id="about" className="brutal-section brutal-section--alt">
+    <section id="about" className="brutal-section brutal-section--alt brutal-bg-mesh--cool">
       <div className="container">
         <div className="brutal-grid brutal-grid-2" style={{ alignItems: 'center', gap: 'var(--brutal-space-16)' }}>
           <div>
@@ -313,9 +393,9 @@ function About() {
               <p className="brutal-text-muted" style={{ marginBottom: 'var(--brutal-space-8)', maxWidth: '400px', marginLeft: 'auto', marginRight: 'auto' }}>
                 Join 500+ happy clients who trust us with their video editing needs.
               </p>
-              <a href="#contact" className="brutal-btn brutal-btn--primary brutal-btn--xl">
+              <Link to="/register" className="brutal-btn brutal-btn--gradient-hero brutal-btn--xl">
                 Get a Quote
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -340,7 +420,7 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="brutal-section">
+    <section id="contact" className="brutal-section brutal-bg-mesh--warm">
       <div className="container">
         <div style={{ maxWidth: '700px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 'var(--brutal-space-12)' }}>
@@ -406,11 +486,11 @@ function Contact() {
                 required
               />
             </div>
-            <button type="submit" className="brutal-btn brutal-btn--primary brutal-btn--block brutal-btn--xl">
+            <button type="submit" className="brutal-btn brutal-btn--gradient-primary brutal-btn--block brutal-btn--xl">
               {submitted ? 'Sent! ✓' : 'Submit Request'}
             </button>
             {submitted && (
-              <div className="brutal-alert brutal-alert--success" style={{ marginTop: 'var(--brutal-space-4)' }}>
+              <div className="brutal-alert brutal-alert--green" style={{ marginTop: 'var(--brutal-space-4)' }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
@@ -450,19 +530,49 @@ function Footer() {
   );
 }
 
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={
+        <>
+          <Navbar />
+          <main>
+            <Hero />
+            <Packages />
+            <Portfolio />
+            <About />
+            <Contact />
+          </main>
+          <Footer />
+        </>
+      } />
+      <Route path="/login" element={
+        <PublicOnlyRoute>
+          <LoginPage />
+        </PublicOnlyRoute>
+      } />
+      <Route path="/register" element={
+        <PublicOnlyRoute>
+          <RegisterPage />
+        </PublicOnlyRoute>
+      } />
+      <Route path="/dashboard" element={
+        <ProtectedRoute>
+          <DashboardPage />
+        </ProtectedRoute>
+      } />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
 function App() {
   return (
-    <div className="brutal-app">
-      <Navbar />
-      <main>
-        <Hero />
-        <Packages />
-        <Portfolio />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

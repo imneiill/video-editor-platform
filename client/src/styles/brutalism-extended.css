@@ -1,0 +1,464 @@
+/* ============================================
+   EXTENDED BRUTALISM COLOR PALETTE
+   Vibrant, aesthetic, unapologetic colors
+   ============================================ */
+
+:root {
+  /* -- EXTENDED BRUTAL COLORS -- */
+
+  /* Primary Blues */
+  --brutal-blue-50: #e6f0ff;
+  --brutal-blue-100: #cce0ff;
+  --brutal-blue-200: #99c2ff;
+  --brutal-blue-300: #66a3ff;
+  --brutal-blue-400: #3385ff;
+  --brutal-blue-500: #0066ff;  /* Primary */
+  --brutal-blue-600: #0052cc;
+  --brutal-blue-700: #003d99;
+  --brutal-blue-800: #002966;
+  --brutal-blue-900: #001433;
+
+  /* Electric Cyan */
+  --brutal-cyan-500: #00ffff;
+  --brutal-cyan-600: #00cccc;
+
+  /* Vibrant Yellows / Gold */
+  --brutal-yellow-50: #fffde6;
+  --brutal-yellow-100: #fff9cc;
+  --brutal-yellow-200: #fff099;
+  --brutal-yellow-300: #ffe666;
+  --brutal-yellow-400: #ffdd33;
+  --brutal-yellow-500: #ffd600;  /* Secondary */
+  --brutal-yellow-600: #ccab00;
+  --brutal-yellow-700: #998100;
+  --brutal-gold-500: #ffb800;
+
+  /* Hot Pinks / Magentas */
+  --brutal-pink-50: #ffe6f0;
+  --brutal-pink-100: #ffcce1;
+  --brutal-pink-200: #ff99c2;
+  --brutal-pink-300: #ff66a3;
+  --brutal-pink-400: #ff3385;
+  --brutal-pink-500: #ff006e;  /* Accent */
+  --brutal-pink-600: #cc0058;
+  --brutal-pink-700: #990042;
+  --brutal-magenta-500: #d600ff;
+
+  /* Electric Greens */
+  --brutal-green-50: #e6ffe6;
+  --brutal-green-100: #ccffcc;
+  --brutal-green-200: #99ff99;
+  --brutal-green-300: #66ff66;
+  --brutal-green-400: #33ff33;
+  --brutal-green-500: #00cc44;  /* Success */
+  --brutal-green-600: #00aa36;
+  --brutal-green-700: #008829;
+  --brutal-lime-500: #ccff00;
+
+  /* Vibrant Reds / Oranges */
+  --brutal-red-50: #ffe6e6;
+  --brutal-red-100: #ffcccc;
+  --brutal-red-200: #ff9999;
+  --brutal-red-300: #ff6666;
+  --brutal-red-400: #ff3333;
+  --brutal-red-500: #ff3333;  /* Error */
+  --brutal-red-600: #cc2929;
+  --brutal-red-700: #991f1f;
+  --brutal-orange-500: #ff6600;
+  --brutal-orange-600: #cc5200;
+
+  /* Electric Purple */
+  --brutal-purple-500: #8338ec;
+  --brutal-purple-600: #692dc2;
+
+  /* Vibrant Teal */
+  --brutal-teal-500: #06d6a0;
+  --brutal-teal-600: #05b887;
+
+  /* -- SEMANTIC COLOR MAPPINGS -- */
+  --brutal-primary: var(--brutal-blue-500);
+  --brutal-primary-hover: var(--brutal-blue-600);
+  --brutal-primary-light: var(--brutal-blue-50);
+
+  --brutal-secondary: var(--brutal-yellow-500);
+  --brutal-secondary-hover: var(--brutal-yellow-600);
+  --brutal-secondary-light: var(--brutal-yellow-50);
+
+  --brutal-accent: var(--brutal-pink-500);
+  --brutal-accent-hover: var(--brutal-pink-600);
+  --brutal-accent-light: var(--brutal-pink-50);
+
+  --brutal-success: var(--brutal-green-500);
+  --brutal-success-hover: var(--brutal-green-600);
+  --brutal-success-light: var(--brutal-green-50);
+
+  --brutal-error: var(--brutal-red-500);
+  --brutal-error-hover: var(--brutal-red-600);
+  --brutal-error-light: var(--brutal-red-50);
+
+  --brutal-warning: var(--brutal-orange-500);
+  --brutal-warning-hover: var(--brutal-orange-600);
+  --brutal-warning-light: #fff3e0;
+
+  --brutal-info: var(--brutal-cyan-500);
+  --brutal-info-hover: var(--brutal-cyan-600);
+  --brutal-info-light: #e0ffff;
+
+  /* -- GRADIENT PRESETS -- */
+  --brutal-gradient-primary: linear-gradient(135deg, var(--brutal-blue-500) 0%, var(--brutal-purple-500) 100%);
+  --brutal-gradient-secondary: linear-gradient(135deg, var(--brutal-yellow-500) 0%, var(--brutal-orange-500) 100%);
+  --brutal-gradient-accent: linear-gradient(135deg, var(--brutal-pink-500) 0%, var(--brutal-magenta-500) 100%);
+  --brutal-gradient-success: linear-gradient(135deg, var(--brutal-green-500) 0%, var(--brutal-teal-500) 100%);
+  --brutal-gradient-error: linear-gradient(135deg, var(--brutal-red-500) 0%, var(--brutal-orange-500) 100%);
+  --brutal-gradient-hero: linear-gradient(135deg, var(--brutal-blue-500) 0%, var(--brutal-pink-500) 50%, var(--brutal-yellow-500) 100%);
+  --brutal-gradient-mesh: radial-gradient(ellipse at 20% 20%, var(--brutal-blue-100) 0%, transparent 50%),
+                           radial-gradient(ellipse at 80% 80%, var(--brutal-pink-100) 0%, transparent 50%),
+                           radial-gradient(ellipse at 50% 50%, var(--brutal-yellow-100) 0%, transparent 50%);
+
+  /* -- COLORED SHADOWS -- */
+  --brutal-shadow-blue: 4px 4px 0 0 var(--brutal-blue-500);
+  --brutal-shadow-yellow: 4px 4px 0 0 var(--brutal-yellow-500);
+  --brutal-shadow-pink: 4px 4px 0 0 var(--brutal-pink-500);
+  --brutal-shadow-green: 4px 4px 0 0 var(--brutal-green-500);
+  --brutal-shadow-red: 4px 4px 0 0 var(--brutal-red-500);
+  --brutal-shadow-purple: 4px 4px 0 0 var(--brutal-purple-500);
+  --brutal-shadow-cyan: 4px 4px 0 0 var(--brutal-cyan-500);
+  --brutal-shadow-teal: 4px 4px 0 0 var(--brutal-teal-500);
+
+  /* -- COLORED BORDERS -- */
+  --brutal-border-blue: var(--brutal-blue-500);
+  --brutal-border-yellow: var(--brutal-yellow-500);
+  --brutal-border-pink: var(--brutal-pink-500);
+  --brutal-border-green: var(--brutal-green-500);
+  --brutal-border-red: var(--brutal-red-500);
+  --brutal-border-purple: var(--brutal-purple-500);
+  --brutal-border-cyan: var(--brutal-cyan-500);
+  --brutal-border-teal: var(--brutal-teal-500);
+
+  /* -- COMPONENT COLOR VARIANTS -- */
+
+  /* Buttons - all color variants */
+  --brutal-btn-blue-bg: var(--brutal-blue-500);
+  --brutal-btn-blue-hover: var(--brutal-blue-600);
+  --brutal-btn-blue-shadow: var(--brutal-shadow-blue);
+
+  --brutal-btn-yellow-bg: var(--brutal-yellow-500);
+  --brutal-btn-yellow-hover: var(--brutal-yellow-600);
+  --brutal-btn-yellow-shadow: var(--brutal-shadow-yellow);
+  --brutal-btn-yellow-text: var(--brutal-black);
+
+  --brutal-btn-pink-bg: var(--brutal-pink-500);
+  --brutal-btn-pink-hover: var(--brutal-pink-600);
+  --brutal-btn-pink-shadow: var(--brutal-shadow-pink);
+
+  --brutal-btn-green-bg: var(--brutal-green-500);
+  --brutal-btn-green-hover: var(--brutal-green-600);
+  --brutal-btn-green-shadow: var(--brutal-shadow-green);
+
+  --brutal-btn-red-bg: var(--brutal-red-500);
+  --brutal-btn-red-hover: var(--brutal-red-600);
+  --brutal-btn-red-shadow: var(--brutal-shadow-red);
+
+  --brutal-btn-purple-bg: var(--brutal-purple-500);
+  --brutal-btn-purple-hover: var(--brutal-purple-600);
+  --brutal-btn-purple-shadow: var(--brutal-shadow-purple);
+
+  --brutal-btn-cyan-bg: var(--brutal-cyan-500);
+  --brutal-btn-cyan-hover: var(--brutal-cyan-600);
+  --brutal-btn-cyan-shadow: var(--brutal-shadow-cyan);
+  --brutal-btn-cyan-text: var(--brutal-black);
+
+  --brutal-btn-teal-bg: var(--brutal-teal-500);
+  --brutal-btn-teal-hover: var(--brutal-teal-600);
+  --brutal-btn-teal-shadow: var(--brutal-shadow-teal);
+
+  /* Cards - colored borders & shadows */
+  --brutal-card-blue: var(--brutal-shadow-blue);
+  --brutal-card-yellow: var(--brutal-shadow-yellow);
+  --brutal-card-pink: var(--brutal-shadow-pink);
+  --brutal-card-green: var(--brutal-shadow-green);
+  --brutal-card-red: var(--brutal-shadow-red);
+  --brutal-card-purple: var(--brutal-shadow-purple);
+  --brutal-card-cyan: var(--brutal-shadow-cyan);
+  --brutal-card-teal: var(--brutal-shadow-teal);
+
+  /* Badges */
+  --brutal-badge-blue-bg: var(--brutal-blue-500);
+  --brutal-badge-yellow-bg: var(--brutal-yellow-500);
+  --brutal-badge-yellow-text: var(--brutal-black);
+  --brutal-badge-pink-bg: var(--brutal-pink-500);
+  --brutal-badge-green-bg: var(--brutal-green-500);
+  --brutal-badge-red-bg: var(--brutal-red-500);
+  --brutal-badge-purple-bg: var(--brutal-purple-500);
+  --brutal-badge-cyan-bg: var(--brutal-cyan-500);
+  --brutal-badge-cyan-text: var(--brutal-black);
+  --brutal-badge-teal-bg: var(--brutal-teal-500);
+
+  /* Alerts */
+  --brutal-alert-blue-bg: var(--brutal-blue-500);
+  --brutal-alert-yellow-bg: var(--brutal-yellow-500);
+  --brutal-alert-yellow-text: var(--brutal-black);
+  --brutal-alert-pink-bg: var(--brutal-pink-500);
+  --brutal-alert-green-bg: var(--brutal-green-500);
+  --brutal-alert-red-bg: var(--brutal-red-500);
+  --brutal-alert-purple-bg: var(--brutal-purple-500);
+
+  /* Focus rings */
+  --brutal-focus-blue: var(--brutal-blue-500);
+  --brutal-focus-yellow: var(--brutal-yellow-500);
+  --brutal-focus-pink: var(--brutal-pink-500);
+  --brutal-focus-green: var(--brutal-green-500);
+  --brutal-focus-red: var(--brutal-red-500);
+  --brutal-focus-purple: var(--brutal-purple-500);
+
+  /* Text gradients */
+  --brutal-text-gradient-hero: linear-gradient(135deg, var(--brutal-blue-500) 0%, var(--brutal-pink-500) 50%, var(--brutal-yellow-500) 100%);
+  --brutal-text-gradient-primary: linear-gradient(135deg, var(--brutal-blue-500) 0%, var(--brutal-purple-500) 100%);
+  --brutal-text-gradient-accent: linear-gradient(135deg, var(--brutal-pink-500) 0%, var(--brutal-magenta-500) 100%);
+  --brutal-text-gradient-success: linear-gradient(135deg, var(--brutal-green-500) 0%, var(--brutal-teal-500) 100%);
+}
+
+/* ============================================
+   EXTENDED BUTTON VARIANTS
+   ============================================ */
+.brutal-btn--blue {
+  background: var(--brutal-btn-blue-bg);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-btn-blue-shadow);
+}
+.brutal-btn--blue:hover { background: var(--brutal-btn-blue-hover); }
+
+.brutal-btn--yellow {
+  background: var(--brutal-btn-yellow-bg);
+  color: var(--brutal-btn-yellow-text);
+  box-shadow: var(--brutal-btn-yellow-shadow);
+  border-color: var(--brutal-black);
+}
+.brutal-btn--yellow:hover { background: var(--brutal-btn-yellow-hover); }
+
+.brutal-btn--pink {
+  background: var(--brutal-btn-pink-bg);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-btn-pink-shadow);
+}
+.brutal-btn--pink:hover { background: var(--brutal-btn-pink-hover); }
+
+.brutal-btn--green {
+  background: var(--brutal-btn-green-bg);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-btn-green-shadow);
+}
+.brutal-btn--green:hover { background: var(--brutal-btn-green-hover); }
+
+.brutal-btn--red {
+  background: var(--brutal-btn-red-bg);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-btn-red-shadow);
+}
+.brutal-btn--red:hover { background: var(--brutal-btn-red-hover); }
+
+.brutal-btn--purple {
+  background: var(--brutal-btn-purple-bg);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-btn-purple-shadow);
+}
+.brutal-btn--purple:hover { background: var(--brutal-btn-purple-hover); }
+
+.brutal-btn--cyan {
+  background: var(--brutal-btn-cyan-bg);
+  color: var(--brutal-btn-cyan-text);
+  box-shadow: var(--brutal-btn-cyan-shadow);
+  border-color: var(--brutal-black);
+}
+.brutal-btn--cyan:hover { background: var(--brutal-btn-cyan-hover); }
+
+.brutal-btn--teal {
+  background: var(--brutal-btn-teal-bg);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-btn-teal-shadow);
+}
+.brutal-btn--teal:hover { background: var(--brutal-btn-teal-hover); }
+
+/* Gradient buttons */
+.brutal-btn--gradient-hero {
+  background: var(--brutal-gradient-hero);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-shadow-base);
+  border: var(--brutal-border-base) solid var(--brutal-black);
+}
+.brutal-btn--gradient-hero:hover { filter: brightness(1.1); }
+
+.brutal-btn--gradient-primary {
+  background: var(--brutal-gradient-primary);
+  color: var(--brutal-white);
+  box-shadow: var(--brutal-shadow-base);
+  border: var(--brutal-border-base) solid var(--brutal-black);
+}
+.brutal-btn--gradient-primary:hover { filter: brightness(1.1); }
+
+/* ============================================
+   EXTENDED CARD VARIANTS
+   ============================================ */
+.brutal-card--blue { border-color: var(--brutal-border-blue); box-shadow: var(--brutal-card-blue); }
+.brutal-card--yellow { border-color: var(--brutal-border-yellow); box-shadow: var(--brutal-card-yellow); }
+.brutal-card--pink { border-color: var(--brutal-border-pink); box-shadow: var(--brutal-card-pink); }
+.brutal-card--green { border-color: var(--brutal-border-green); box-shadow: var(--brutal-card-green); }
+.brutal-card--red { border-color: var(--brutal-border-red); box-shadow: var(--brutal-card-red); }
+.brutal-card--purple { border-color: var(--brutal-border-purple); box-shadow: var(--brutal-card-purple); }
+.brutal-card--cyan { border-color: var(--brutal-border-cyan); box-shadow: var(--brutal-card-cyan); }
+.brutal-card--teal { border-color: var(--brutal-border-teal); box-shadow: var(--brutal-card-teal); }
+
+/* Hover effects for colored cards */
+.brutal-card--blue:hover { box-shadow: var(--brutal-shadow-blue), 0 0 0 2px var(--brutal-blue-100); }
+.brutal-card--yellow:hover { box-shadow: var(--brutal-shadow-yellow), 0 0 0 2px var(--brutal-yellow-100); }
+.brutal-card--pink:hover { box-shadow: var(--brutal-shadow-pink), 0 0 0 2px var(--brutal-pink-100); }
+.brutal-card--green:hover { box-shadow: var(--brutal-shadow-green), 0 0 0 2px var(--brutal-green-100); }
+.brutal-card--red:hover { box-shadow: var(--brutal-shadow-red), 0 0 0 2px var(--brutal-red-100); }
+.brutal-card--purple:hover { box-shadow: var(--brutal-shadow-purple), 0 0 0 2px var(--brutal-purple-500); }
+.brutal-card--cyan:hover { box-shadow: var(--brutal-shadow-cyan), 0 0 0 2px var(--brutal-cyan-500); }
+.brutal-card--teal:hover { box-shadow: var(--brutal-shadow-teal), 0 0 0 2px var(--brutal-teal-500); }
+
+/* ============================================
+   EXTENDED BADGE VARIANTS
+   ============================================ */
+.brutal-badge--blue { background: var(--brutal-badge-blue-bg); color: var(--brutal-white); border-color: var(--brutal-blue-500); }
+.brutal-badge--yellow { background: var(--brutal-badge-yellow-bg); color: var(--brutal-badge-yellow-text); border-color: var(--brutal-yellow-500); }
+.brutal-badge--pink { background: var(--brutal-badge-pink-bg); color: var(--brutal-white); border-color: var(--brutal-pink-500); }
+.brutal-badge--green { background: var(--brutal-badge-green-bg); color: var(--brutal-white); border-color: var(--brutal-green-500); }
+.brutal-badge--red { background: var(--brutal-badge-red-bg); color: var(--brutal-white); border-color: var(--brutal-red-500); }
+.brutal-badge--purple { background: var(--brutal-badge-purple-bg); color: var(--brutal-white); border-color: var(--brutal-purple-500); }
+.brutal-badge--cyan { background: var(--brutal-badge-cyan-bg); color: var(--brutal-badge-cyan-text); border-color: var(--brutal-cyan-500); }
+.brutal-badge--teal { background: var(--brutal-badge-teal-bg); color: var(--brutal-white); border-color: var(--brutal-teal-500); }
+
+/* ============================================
+   EXTENDED ALERT VARIANTS
+   ============================================ */
+.brutal-alert--blue { background: var(--brutal-alert-blue-bg); color: var(--brutal-white); border-color: var(--brutal-blue-500); box-shadow: 4px 4px 0 0 var(--brutal-blue-500); }
+.brutal-alert--yellow { background: var(--brutal-alert-yellow-bg); color: var(--brutal-alert-yellow-text); border-color: var(--brutal-yellow-500); box-shadow: 4px 4px 0 0 var(--brutal-yellow-500); }
+.brutal-alert--pink { background: var(--brutal-alert-pink-bg); color: var(--brutal-white); border-color: var(--brutal-pink-500); box-shadow: 4px 4px 0 0 var(--brutal-pink-500); }
+.brutal-alert--green { background: var(--brutal-alert-green-bg); color: var(--brutal-white); border-color: var(--brutal-green-500); box-shadow: 4px 4px 0 0 var(--brutal-green-500); }
+.brutal-alert--red { background: var(--brutal-alert-red-bg); color: var(--brutal-white); border-color: var(--brutal-red-500); box-shadow: 4px 4px 0 0 var(--brutal-red-500); }
+.brutal-alert--purple { background: var(--brutal-alert-purple-bg); color: var(--brutal-white); border-color: var(--brutal-purple-500); box-shadow: 4px 4px 0 0 var(--brutal-purple-500); }
+
+/* ============================================
+   TEXT GRADIENT UTILITIES
+   ============================================ */
+.brutal-text-gradient-hero {
+  background: var(--brutal-text-gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brutal-text-gradient-primary {
+  background: var(--brutal-text-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brutal-text-gradient-accent {
+  background: var(--brutal-text-gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brutal-text-gradient-success {
+  background: var(--brutal-text-gradient-success);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   MESH GRADIENT BACKGROUNDS
+   ============================================ */
+.brutal-bg-mesh {
+  position: relative;
+  overflow: hidden;
+}
+
+.brutal-bg-mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--brutal-gradient-mesh);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Colorful mesh variants */
+.brutal-bg-mesh--warm::before {
+  background: radial-gradient(ellipse at 20% 20%, var(--brutal-pink-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 30%, var(--brutal-yellow-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, var(--brutal-orange-500) 0%, transparent 40%);
+}
+
+.brutal-bg-mesh--cool::before {
+  background: radial-gradient(ellipse at 20% 20%, var(--brutal-blue-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 30%, var(--brutal-cyan-500) 0%, transparent 40%),
+              radial-gradient(ellipse at 50% 80%, var(--brutal-teal-500) 0%, transparent 40%);
+}
+
+.brutal-bg-mesh--vibrant::before {
+  background: radial-gradient(ellipse at 10% 10%, var(--brutal-blue-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 90% 20%, var(--brutal-pink-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 80%, var(--brutal-yellow-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 20% 90%, var(--brutal-green-100) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 50%, var(--brutal-purple-500) 0%, transparent 30%);
+}
+
+/* ============================================
+   ANIMATIONS FOR COLORFUL ELEMENTS
+   ============================================ */
+@keyframes brutal-color-shift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes brutal-glow-pulse {
+  0%, 100% { box-shadow: var(--brutal-shadow-base); }
+  50% { box-shadow: 0 0 30px var(--brutal-primary); }
+}
+
+.brutal-animate-color-shift {
+  animation: brutal-color-shift 10s linear infinite;
+}
+
+.brutal-animate-glow {
+  animation: brutal-glow-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   RAINBOW BORDER ANIMATION
+   ============================================ */
+@keyframes brutal-rainbow-border {
+  0% { border-color: var(--brutal-blue-500); }
+  14% { border-color: var(--brutal-cyan-500); }
+  28% { border-color: var(--brutal-green-500); }
+  42% { border-color: var(--brutal-yellow-500); }
+  56% { border-color: var(--brutal-orange-500); }
+  70% { border-color: var(--brutal-red-500); }
+  84% { border-color: var(--brutal-pink-500); }
+  100% { border-color: var(--brutal-purple-500); }
+}
+
+.brutal-rainbow-border {
+  animation: brutal-rainbow-border 4s linear infinite;
+  border-width: var(--brutal-border-thick);
+}
+
+/* ============================================
+   PRINT ADJUSTMENTS FOR COLORS
+   ============================================ */
+@media print {
+  .brutal-btn--yellow,
+  .brutal-btn--cyan,
+  .brutal-badge--yellow,
+  .brutal-badge--cyan,
+  .brutal-alert--yellow {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

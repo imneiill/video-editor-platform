@@ -1,4 +1,5 @@
 @import './brutalism.css';
+@import './brutalism-extended.css';
 
 /* ============================================
    APP-SPECIFIC OVERRIDES & EXTENSIONS
@@ -11,7 +12,6 @@ html, body, #root {
 
 body {
   /* Brutalism base is already set in brutalism.css */
-  /* This ensures smooth transitions for the whole app */
 }
 
 /* Override container to use brutalism */
@@ -68,7 +68,7 @@ body {
 
 /* App-specific additions */
 .hero-gradient {
-  background: linear-gradient(135deg, var(--brutal-primary) 0%, var(--brutal-accent) 100%);
+  background: var(--brutal-text-gradient-hero);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -206,4 +206,237 @@ footer {
 :focus-visible {
   outline: var(--brutal-border-thick) solid var(--brutal-primary);
   outline-offset: 2px;
+}
+
+/* ============================================
+   AUTH SPECIFIC STYLES
+   ============================================ */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--brutal-space-16) var(--brutal-space-6);
+  background: var(--brutal-bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--brutal-bg-card);
+  border: var(--brutal-border-base) solid var(--brutal-black);
+  box-shadow: var(--brutal-shadow-xl);
+  padding: var(--brutal-space-8);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: var(--brutal-space-2);
+  margin-bottom: var(--brutal-space-6);
+  border-bottom: var(--brutal-border-base) solid var(--brutal-border);
+  padding-bottom: var(--brutal-space-4);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: var(--brutal-space-3);
+  text-align: center;
+  font-weight: var(--brutal-font-bold);
+  font-size: var(--brutal-text-base);
+  color: var(--brutal-text-muted);
+  background: transparent;
+  border: var(--brutal-border-thin) solid transparent;
+  border-bottom: none;
+  cursor: pointer;
+  transition: all var(--brutal-transition-fast);
+}
+
+.auth-tab:hover {
+  color: var(--brutal-text);
+}
+
+.auth-tab--active {
+  color: var(--brutal-primary);
+  border-color: var(--brutal-primary);
+  border-bottom: var(--brutal-border-base) solid var(--brutal-bg-card);
+  margin-bottom: calc(var(--brutal-border-base) * -1);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brutal-space-5);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--brutal-space-4);
+  margin: var(--brutal-space-4) 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: var(--brutal-border-thin);
+  background: var(--brutal-border);
+}
+
+.auth-divider span {
+  font-size: var(--brutal-text-sm);
+  color: var(--brutal-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--brutal-space-3);
+  width: 100%;
+  padding: var(--brutal-space-3) var(--brutal-space-6);
+  font-weight: var(--brutal-font-bold);
+  border: var(--brutal-border-base) solid var(--brutal-black);
+  background: var(--brutal-white);
+  color: var(--brutal-black);
+  box-shadow: var(--brutal-shadow-sm);
+  transition: all var(--brutal-transition-fast);
+}
+
+.social-btn:hover {
+  background: var(--brutal-gray-100);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--brutal-shadow-base);
+}
+
+.social-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-footer {
+  margin-top: var(--brutal-space-6);
+  padding-top: var(--brutal-space-6);
+  border-top: var(--brutal-border-thin) solid var(--brutal-border);
+  text-align: center;
+  color: var(--brutal-text-muted);
+  font-size: var(--brutal-text-sm);
+}
+
+.auth-footer a {
+  color: var(--brutal-primary);
+  font-weight: var(--brutal-font-bold);
+}
+
+/* User menu dropdown */
+.user-menu {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--brutal-space-2);
+  padding: var(--brutal-space-2) var(--brutal-space-4);
+  background: var(--brutal-primary);
+  color: var(--brutal-white);
+  border: var(--brutal-border-base) solid var(--brutal-black);
+  box-shadow: var(--brutal-shadow-base);
+  font-weight: var(--brutal-font-bold);
+  font-size: var(--brutal-text-sm);
+}
+
+.user-menu-trigger:hover {
+  background: var(--brutal-primary-hover);
+}
+
+.user-menu-dropdown {
+  position: absolute;
+  top: calc(100% + var(--brutal-space-2));
+  right: 0;
+  min-width: 200px;
+  background: var(--brutal-bg-card);
+  border: var(--brutal-border-base) solid var(--brutal-black);
+  box-shadow: var(--brutal-shadow-lg);
+  z-index: var(--brutal-z-dropdown);
+  overflow: hidden;
+}
+
+.user-menu-header {
+  padding: var(--brutal-space-4);
+  border-bottom: var(--brutal-border-thin) solid var(--brutal-border);
+}
+
+.user-menu-name {
+  font-weight: var(--brutal-font-bold);
+  color: var(--brutal-text);
+}
+
+.user-menu-email {
+  font-size: var(--brutal-text-sm);
+  color: var(--brutal-text-muted);
+  font-family: var(--brutal-font-mono);
+}
+
+.user-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--brutal-space-3);
+  width: 100%;
+  padding: var(--brutal-space-3) var(--brutal-space-4);
+  text-align: left;
+  font-weight: var(--brutal-font-medium);
+  color: var(--brutal-text);
+  background: transparent;
+  border: none;
+  border-bottom: var(--brutal-border-thin) solid var(--brutal-border);
+  cursor: pointer;
+  transition: all var(--brutal-transition-fast);
+}
+
+.user-menu-item:last-child {
+  border-bottom: none;
+}
+
+.user-menu-item:hover {
+  background: var(--brutal-gray-100);
+  color: var(--brutal-primary);
+}
+
+.user-menu-item--danger {
+  color: var(--brutal-error);
+}
+
+.user-menu-item--danger:hover {
+  background: var(--brutal-error-light);
+}
+
+/* Protected route loader */
+.auth-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brutal-bg);
+}
+
+.auth-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: var(--brutal-border-thick) solid var(--brutal-border);
+  border-top-color: var(--brutal-primary);
+  border-radius: 50%;
+  animation: brutal-spin 1s linear infinite;
+}
+
+@keyframes brutal-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Admin badge */
+.admin-badge {
+  @extend .brutal-badge--pink;
+  font-size: var(--brutal-text-xs);
 }

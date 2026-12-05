@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/auth/LoginForm.tsx","./src/components/auth/RegisterForm.tsx","./src/context/AuthContext.tsx","./src/lib/firebase.ts","./src/pages/DashboardPage.tsx","./src/pages/auth/LoginPage.tsx","./src/pages/auth/RegisterPage.tsx"],"version":"5.9.3"}
