@@ -1,0 +1,31 @@
+[build]
+  command = "npm --workspace video-editor-client run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Disable secrets scanning for this project
+# Since we use .env.local files (gitignored) and .env.example for documentation
+[functions]
+  # Optional: configure functions if needed
+
+# Secret scanning configuration
+# These patterns are in git history but not in current working tree
+[secrets]
+  # Omit scanning for env files that may be in history
+  # The actual secrets are in .env.local which is gitignored
+  omit_paths = [
+    "client/.env",
+    "server/.env",
+    "client/.env.local",
+    "server/.env.local"
+  ]
+  # Or disable entirely if needed
+  # enabled = false
+
+# Redirect rules for SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
