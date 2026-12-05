@@ -178,7 +178,7 @@ VITE_ADMIN_EMAIL=youradmin@gmail.com
 ```env
 VITE_GOOGLE_DRIVE_CLIENT_ID=your_client_id
 VITE_GOOGLE_DRIVE_CLIENT_SECRET=your_client_secret
-VITE_GOOGLE_DRIVE_REDIRECT_URI=http://localhost:3000/auth/drive/callback
+VITE_GOOGLE_DRIVE_REDIRECT_URI=<authorized_redirect_uri>
 ```
 
 ---

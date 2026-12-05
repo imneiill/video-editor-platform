@@ -1,7 +1,10 @@
-
 # Environment variables and secrets
 .env
+.env.local
 .env.*
 !.env.example
-client/.env
-server/.env
+
+# TypeScript build info
+/client/*.tsbuildinfo
+/server/*.tsbuildinfo
+/shared/*.tsbuildinfo
