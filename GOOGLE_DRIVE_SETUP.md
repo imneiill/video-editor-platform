@@ -49,8 +49,8 @@ This guide walks you through setting up Google Drive API for the Video Editor Pl
    - `http://localhost:3000` (for development)
    - `https://yourdomain.com` (for production)
 7. **Authorized redirect URIs**:
-   - `http://localhost:3000/auth/drive/callback` (development)
-   - `https://yourdomain.com/auth/drive/callback` (production)
+   - Your local site's origin followed by `/auth/drive/callback` (development)
+   - Your deployed site's origin followed by `/auth/drive/callback` (production)
 8. Click **Create**
 9. **Copy the Client ID and Client Secret** — you'll need these for `.env`
 
@@ -64,7 +64,7 @@ Open `client/.env` and add:
 # Google Drive API (from Step 3)
 VITE_GOOGLE_DRIVE_CLIENT_ID=your_client_id_from_step_3
 VITE_GOOGLE_DRIVE_CLIENT_SECRET=your_client_secret_from_step_3
-VITE_GOOGLE_DRIVE_REDIRECT_URI=http://localhost:3000/auth/drive/callback
+VITE_GOOGLE_DRIVE_REDIRECT_URI=<authorized_redirect_uri_from_step_3>
 ```
 
 ---
